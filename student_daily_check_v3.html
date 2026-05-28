@@ -1,0 +1,1018 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:var(--font-sans);max-width:680px}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:2rem 1rem 1.2rem}
+.hero-title{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.hero-sub{font-size:14px;color:var(--color-text-secondary);margin-bottom:1rem}
+.today-pill{display:inline-flex;align-items:center;gap:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:5px 14px;font-size:13px;color:var(--color-text-primary);margin-bottom:1.5rem;font-weight:500}
+.name-section{padding:0 1rem 1.2rem}
+.name-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:8px;font-weight:500}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.name-btn{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 10px;text-align:center;cursor:pointer;transition:all 0.15s}
+.name-btn:hover{border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.name-btn.selected{border-color:#7F77DD;background:#EEEDFE}
+.name-btn.already-done{border-color:#1D9E75;background:#E1F5EE}
+.nb-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.nb-role{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.nb-check{font-size:11px;color:#1D9E75;margin-top:4px;font-weight:500}
+.start-btn{display:block;width:calc(100% - 2rem);margin:0 1rem 1.5rem;background:#7F77DD;color:#fff;border:none;border-radius:var(--border-radius-lg);padding:14px;font-size:15px;font-weight:500;cursor:pointer;transition:opacity 0.15s}
+.start-btn:hover{opacity:0.85}
+.start-btn:disabled{opacity:0.35;cursor:not-allowed}
+.screen-header{padding:1.2rem 1rem 1rem;display:flex;align-items:center;gap:10px}
+.back-btn{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 12px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px;transition:all 0.15s}
+.back-btn:hover{background:var(--color-background-secondary)}
+.home-btn{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 12px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px;transition:all 0.15s;margin-left:auto}
+.home-btn:hover{background:var(--color-background-secondary)}
+.check-header-info{flex:1}
+.ch-name{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.ch-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.check-progress{padding:0 1rem 1rem}
+.progress-bar{height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.progress-fill{height:100%;background:#7F77DD;border-radius:3px;transition:width 0.4s}
+.progress-label{font-size:12px;color:var(--color-text-secondary);text-align:right}
+.check-items{padding:0 1rem;display:flex;flex-direction:column;gap:10px}
+.check-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;display:flex;align-items:center;gap:14px;transition:all 0.2s}
+.check-card.done{border-color:#1D9E75;background:#E1F5EE}
+.check-card.nope{border-color:#D85A30;background:#FAECE7}
+.check-icon{width:36px;height:36px;border-radius:50%;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all 0.2s}
+.check-card.done .check-icon{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.check-card.nope .check-icon{background:#D85A30;border-color:#D85A30;color:#fff}
+.check-text{flex:1}
+.ct-main{font-size:14px;color:var(--color-text-primary);font-weight:500}
+.ct-sub{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.check-toggle{display:flex;gap:6px;flex-shrink:0}
+.toggle-yes,.toggle-no{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:5px 10px;font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all 0.15s}
+.check-card.done .toggle-yes{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.check-card.nope .toggle-no{background:#D85A30;color:#fff;border-color:#D85A30}
+.star-section{padding:1.5rem 1rem 1rem}
+.star-label{font-size:14px;color:var(--color-text-secondary);margin-bottom:12px}
+.star-big{display:flex;justify-content:center;gap:10px;margin-bottom:8px}
+.star-big span{font-size:40px;cursor:pointer;transition:transform 0.15s;color:var(--color-border-tertiary)}
+.star-big span.lit{color:#EF9F27}
+.star-big span:hover{transform:scale(1.15)}
+.star-desc{text-align:center;font-size:13px;color:var(--color-text-secondary);min-height:20px}
+.memo-section{padding:0 1rem 1rem}
+.memo-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:6px}
+.memo-section textarea{width:100%;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:10px 12px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);resize:none;font-family:var(--font-sans)}
+.submit-btn{display:block;width:calc(100% - 2rem);margin:0 1rem 2rem;background:#7F77DD;color:#fff;border:none;border-radius:var(--border-radius-lg);padding:14px;font-size:15px;font-weight:500;cursor:pointer;transition:opacity 0.15s}
+.submit-btn:hover{opacity:0.85}
+.submit-btn:disabled{opacity:0.35;cursor:not-allowed}
+.result-header{text-align:center;padding:2rem 1rem 1rem}
+.result-avatar{width:64px;height:64px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px}
+.result-name{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.result-role{font-size:14px;color:var(--color-text-secondary);margin-top:4px}
+.result-score{padding:1rem;text-align:center}
+.score-ring{margin:0 auto 8px;width:90px;height:90px;position:relative}
+.score-ring svg{width:90px;height:90px}
+.score-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.score-label{font-size:13px;color:var(--color-text-secondary)}
+.result-checks{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:6px}
+.rc-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary)}
+.rc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rc-dot.ok{background:#1D9E75}.rc-dot.no{background:#D85A30}.rc-dot.skip{background:var(--color-border-secondary)}
+.badge-result{padding:0 1rem 1rem}
+.badge-title{font-size:13px;color:var(--color-text-secondary);margin-bottom:10px;font-weight:500}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap}
+.badge-item{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:8px 12px;display:flex;align-items:center;gap:8px}
+.badge-item.new{border-color:#7F77DD;background:#EEEDFE}
+.bi-icon{font-size:20px}.bi-text{font-size:12px;color:var(--color-text-secondary)}.bi-new{font-size:11px;font-weight:500;color:#534AB7}
+.result-memo-show{padding:0 1rem 1rem}
+.rm-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:6px}
+.rm-text{font-size:14px;color:var(--color-text-primary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.result-actions{padding:0 1rem 2rem;display:flex;gap:8px}
+.ra-btn{flex:1;background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:12px;font-size:14px;cursor:pointer;color:var(--color-text-primary);transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.ra-btn:hover{background:var(--color-background-secondary)}
+.praise-btn{display:block;width:calc(100% - 2rem);margin:0 1rem 1rem;background:#FAC775;color:#412402;border:none;border-radius:var(--border-radius-lg);padding:14px;font-size:15px;font-weight:500;cursor:pointer;transition:opacity 0.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.praise-btn:hover{opacity:0.85}
+.cal-section{padding:0 1rem 1.5rem}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav button{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:3px 9px;font-size:13px;cursor:pointer;color:var(--color-text-secondary)}
+.cal-nav span{font-size:13px;color:var(--color-text-primary);font-weight:500;min-width:40px;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-label{text-align:center;font-size:11px;color:var(--color-text-secondary);padding:4px 0;font-weight:500}
+.cal-day-label.sun{color:#D85A30}.cal-day-label.sat{color:#7F77DD}
+.cal-cell{aspect-ratio:1;border-radius:var(--border-radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;border:0.5px solid transparent}
+.cal-cell.empty{pointer-events:none}
+.cal-cell.today{border-color:#7F77DD;font-weight:600;color:#7F77DD}
+.cal-cell.has-record{background:#E1F5EE;border-color:#1D9E75}
+.cal-cell.has-record .cal-day-num{color:#0F6E56;font-weight:600}
+.cal-cell.partial{background:#FAEEDA;border-color:#EF9F27}
+.cal-cell.partial .cal-day-num{color:#633806}
+.cal-cell.future{opacity:0.35;pointer-events:none}
+.cal-day-num{font-size:13px;line-height:1}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:#1D9E75;margin-top:2px}
+.cal-cell.partial .cal-dot{background:#EF9F27}
+.streak-bar{display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem}
+.streak-icon{font-size:20px}
+.streak-text{font-size:13px;color:var(--color-text-primary)}
+.streak-num{font-weight:600;color:#D85A30}
+/* 선생님 공통 */
+.nav-tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto}
+.nt{padding:10px 12px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);background:transparent;border:none;border-bottom:2px solid transparent;transition:all 0.15s;position:relative;white-space:nowrap;flex-shrink:0}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#7F77DD;font-weight:500}
+.nt .badge-dot{position:absolute;top:8px;right:4px;width:7px;height:7px;background:#D85A30;border-radius:50%}
+.teacher-panel{padding:0 1rem 2rem}
+.summary-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.sc-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.sc-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.date-nav-row{display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.date-nav-row button{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:5px 12px;font-size:13px;cursor:pointer;color:var(--color-text-secondary)}
+.date-nav-row button:hover{background:var(--color-background-secondary)}
+.date-nav-row button:disabled{opacity:0.35;cursor:not-allowed}
+.today-tag{font-size:12px;background:#EEEDFE;color:#534AB7;border-radius:10px;padding:3px 10px;font-weight:500}
+.student-table{width:100%;border-collapse:collapse;font-size:13px}
+.student-table th{text-align:left;padding:8px 8px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;font-size:12px}
+.student-table td{padding:9px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle;font-size:13px}
+.student-table tr:last-child td{border-bottom:none}
+.checked-pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
+.cp-done{background:#E1F5EE;color:#0F6E56}.cp-part{background:#FAEEDA;color:#633806}.cp-none{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.t-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1rem}
+.t-cal-cell{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0.5px solid transparent;cursor:pointer;transition:all 0.15s}
+.t-cal-cell:hover{background:var(--color-background-secondary)}
+.t-cal-cell.empty{cursor:default;pointer-events:none}
+.t-cal-cell.today{border-color:#7F77DD;font-weight:600;color:#7F77DD}
+.t-cal-cell.future{opacity:0.3;cursor:default;pointer-events:none}
+.t-cal-cell.selected{box-shadow:0 0 0 2px #7F77DD;background:#EEEDFE}
+.t-cal-day{font-size:11px;line-height:1;color:var(--color-text-primary)}
+.t-cal-rate{width:80%;height:3px;border-radius:2px;margin-top:3px;background:var(--color-border-tertiary)}
+.t-cal-rate-fill{height:100%;border-radius:2px;background:#1D9E75}
+.t-cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.detail-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:1.5rem}
+.detail-box-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px}
+/* ── 주간 종합 ── */
+.week-nav-row{display:flex;align-items:center;gap:8px;margin-bottom:1.2rem}
+.week-nav-row button{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:5px 12px;font-size:13px;cursor:pointer;color:var(--color-text-secondary)}
+.week-nav-row button:hover{background:var(--color-background-secondary)}
+.week-nav-row button:disabled{opacity:0.35;cursor:not-allowed}
+.week-label{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1;text-align:center}
+.week-summary-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.wsc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 8px;text-align:center}
+.wsc-val{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.wsc-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.week-student-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px}
+.wsc-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.wsc-avatar{width:36px;height:36px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#534AB7;flex-shrink:0}
+.wsc-info{flex:1}
+.wsc-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.wsc-role{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.wsc-days{font-size:12px;color:var(--color-text-secondary);margin-left:auto;text-align:right}
+.wsc-days strong{color:var(--color-text-primary);font-size:14px}
+.week-item-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.wi-cell{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 4px;text-align:center}
+.wi-icon{font-size:16px;margin-bottom:2px}
+.wi-label{font-size:10px;color:var(--color-text-secondary);line-height:1.3}
+.wi-rate{font-size:12px;font-weight:500;margin-top:3px}
+.wi-rate.high{color:#1D9E75}.wi-rate.mid{color:#EF9F27}.wi-rate.low{color:#D85A30}
+.week-days-row{display:flex;gap:4px}
+.wd-cell{flex:1;background:var(--color-background-secondary);border-radius:6px;padding:5px 3px;text-align:center}
+.wd-date{font-size:10px;color:var(--color-text-secondary)}
+.wd-dot{width:10px;height:10px;border-radius:50%;margin:3px auto 0;background:var(--color-border-tertiary)}
+.wd-dot.ok{background:#1D9E75}.wd-dot.part{background:#EF9F27}.wd-dot.none{background:var(--color-border-tertiary)}
+/* 칭찬 */
+.praise-inbox{padding:0 1rem 2rem}
+.pi-empty{text-align:center;padding:3rem 1rem;color:var(--color-text-secondary);font-size:14px}
+.praise-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px}
+.praise-card.unread{border-color:#AFA9EC;background:#EEEDFE}
+.praise-card-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pch-avatar{width:34px;height:34px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#534AB7;flex-shrink:0}
+.praise-card.unread .pch-avatar{background:#7F77DD;color:#fff}
+.pch-info{flex:1}
+.pch-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.pch-meta{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.pch-type{font-size:12px;background:#FAEEDA;color:#633806;border-radius:10px;padding:2px 8px;font-weight:500;flex-shrink:0}
+.praise-card.unread .pch-type{background:#FAC775;color:#412402}
+.praise-msg{font-size:13px;color:var(--color-text-primary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px;margin-bottom:8px;line-height:1.6}
+.praise-card-footer{display:flex;align-items:center;justify-content:space-between}
+.pcf-time{font-size:11px;color:var(--color-text-secondary)}
+.pcf-read{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:4px 10px;font-size:12px;cursor:pointer;color:var(--color-text-secondary)}
+.pcf-read:hover{background:var(--color-background-secondary)}
+.praise-summary-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+/* 설정 */
+.settings-section{padding:0 1rem 2rem}
+.ss-label{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px}
+.input-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.input-row input{flex:1;font-size:14px}
+.add-btn{background:#7F77DD;border:none;border-radius:var(--border-radius-md);padding:0 14px;height:36px;font-size:13px;font-weight:500;cursor:pointer;color:#fff;display:flex;align-items:center;gap:5px;flex-shrink:0;transition:opacity 0.15s;white-space:nowrap}
+.add-btn:hover{opacity:0.85}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.tag{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.tag-x{cursor:pointer;color:var(--color-text-secondary);font-size:15px;line-height:1}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.upload-zone{border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:24px 20px;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:10px;background:var(--color-background-primary)}
+.upload-zone:hover,.upload-zone.drag{border-color:#7F77DD;background:#EEEDFE}
+.upload-zone input[type=file]{display:none}
+.uz-icon{font-size:26px;color:var(--color-text-secondary);margin-bottom:6px}
+.uz-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.uz-sub{font-size:12px;color:var(--color-text-secondary)}
+.upload-preview{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px}
+.up-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.up-table{width:100%;border-collapse:collapse;font-size:13px}
+.up-table th{text-align:left;padding:5px 8px;color:var(--color-text-secondary);font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary)}
+.up-table td{padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.up-table tr:last-child td{border-bottom:none}
+.apply-btn{background:#1D9E75;border:none;border-radius:var(--border-radius-md);padding:0 16px;height:36px;font-size:13px;font-weight:500;cursor:pointer;color:#fff;display:flex;align-items:center;gap:5px;transition:opacity 0.15s;white-space:nowrap}
+.apply-btn:hover{opacity:0.85}
+.del-btn{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:4px 10px;font-size:12px;cursor:pointer;color:var(--color-text-secondary);transition:all 0.15s;white-space:nowrap}
+.del-btn:hover{background:var(--color-background-primary)}
+.upload-msg{font-size:12px;padding:6px 10px;border-radius:var(--border-radius-md);margin-bottom:8px}
+.upload-msg.ok{background:#E1F5EE;color:#0F6E56}
+.upload-msg.err{background:#FAECE7;color:#993C1D}
+/* 팝업 */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;padding:1rem;z-index:100}
+.overlay.open{display:flex}
+.popup{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);width:100%;max-width:420px;overflow:hidden}
+.popup-header{padding:16px 18px 12px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+.popup-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.popup-close{background:transparent;border:none;font-size:20px;cursor:pointer;color:var(--color-text-secondary);line-height:1;padding:2px}
+.popup-body{padding:16px 18px}
+.popup-student{display:flex;align-items:center;gap:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:14px}
+.ps-avatar{width:36px;height:36px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:#534AB7;flex-shrink:0}
+.praise-type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.pt-btn{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 8px;text-align:center;cursor:pointer;transition:all 0.15s}
+.pt-btn:hover{border-color:var(--color-border-secondary)}
+.pt-btn.selected{border-color:#7F77DD;background:#EEEDFE}
+.pt-icon{font-size:20px;margin-bottom:4px}
+.pt-label{font-size:12px;color:var(--color-text-primary);font-weight:500}
+.popup-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:6px}
+.popup-body textarea{width:100%;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:10px 12px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);resize:none;font-family:var(--font-sans);margin-bottom:14px}
+.popup-footer{display:flex;gap:8px}
+.popup-cancel{flex:1;background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px;font-size:14px;cursor:pointer;color:var(--color-text-secondary)}
+.popup-send{flex:2;background:#FAC775;border:none;border-radius:var(--border-radius-md);padding:10px;font-size:14px;font-weight:500;cursor:pointer;color:#412402;display:flex;align-items:center;justify-content:center;gap:6px}
+.popup-send:hover{opacity:0.85}
+.praise-done{text-align:center;padding:28px 18px}
+.pd-icon{font-size:48px;margin-bottom:12px}
+.pd-title{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.pd-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:20px}
+.pd-close{background:#7F77DD;color:#fff;border:none;border-radius:var(--border-radius-md);padding:10px 24px;font-size:14px;font-weight:500;cursor:pointer}
+</style>
+
+<div class="app">
+<!-- 홈 -->
+<div id="s-home" class="screen active">
+  <div class="hero">
+    <div class="hero-title">오늘 내 역할, 잘 했나요?</div>
+    <div class="hero-sub">매일 스스로 점검하고 기록을 쌓아봐요</div>
+    <div class="today-pill">📅 <span id="home-today"></span></div>
+  </div>
+  <div class="name-section">
+    <div class="name-label">내 이름을 찾아 눌러요</div>
+    <div class="name-grid" id="name-grid"></div>
+  </div>
+  <button class="start-btn" id="start-btn" disabled onclick="goCheck()">오늘 점검 시작하기</button>
+  <div style="text-align:center;padding-bottom:1.5rem">
+    <button onclick="goTeacher()" style="background:transparent;border:none;font-size:12px;color:var(--color-text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+      <i class="ti ti-settings" style="font-size:14px"></i> 선생님 페이지
+    </button>
+  </div>
+</div>
+
+<!-- 점검 -->
+<div id="s-check" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left"></i> 뒤로</button>
+    <div class="check-header-info">
+      <div class="ch-name" id="ch-name"></div>
+      <div class="ch-sub" id="ch-sub"></div>
+    </div>
+    <button class="home-btn" onclick="goHome()"><i class="ti ti-home"></i> 홈</button>
+  </div>
+  <div class="check-progress">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-label" id="prog-label">0 / 0 완료</div>
+  </div>
+  <div class="check-items" id="check-items"></div>
+  <div class="star-section">
+    <div class="star-label">오늘 하루 전체적으로 어땠나요?</div>
+    <div class="star-big" id="self-stars">
+      <span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span><span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span>
+    </div>
+    <div class="star-desc" id="star-desc">별을 눌러 오늘 하루를 평가해봐요</div>
+  </div>
+  <div class="memo-section">
+    <div class="memo-label">오늘 느낀 점이나 어려웠던 점 (선택)</div>
+    <textarea id="memo-input" rows="3" placeholder="예: 오늘 줄 서기를 깜빡했어요. 내일은 꼭 기억할게요!"></textarea>
+  </div>
+  <button class="submit-btn" id="submit-btn" onclick="submitCheck()">오늘 점검 완료!</button>
+</div>
+
+<!-- 결과 -->
+<div id="s-result" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-home"></i> 홈으로</button>
+  </div>
+  <div class="result-header">
+    <div class="result-avatar" id="res-avatar"></div>
+    <div class="result-name" id="res-name"></div>
+    <div class="result-role" id="res-role"></div>
+  </div>
+  <div class="result-score">
+    <div class="score-ring">
+      <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="none" stroke="var(--color-border-tertiary)" stroke-width="7"/><circle id="ring-arc" cx="45" cy="45" r="36" fill="none" stroke="#7F77DD" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 45 45)" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="score-num" id="res-score-num">0</div>
+    </div>
+    <div class="score-label">누적 점수</div>
+  </div>
+  <div class="cal-section">
+    <div class="streak-bar" id="streak-bar"></div>
+    <div class="cal-header">
+      <span class="cal-title" id="cal-month-label"></span>
+      <div class="cal-nav">
+        <button onclick="moveCal(-1)">◀</button>
+        <span id="cal-month-nav"></span>
+        <button onclick="moveCal(1)">▶</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="student-cal"></div>
+  </div>
+  <div class="result-checks" id="res-checks"></div>
+  <div class="badge-result" id="badge-result"></div>
+  <div class="result-memo-show" id="res-memo-wrap" style="display:none">
+    <div class="rm-label">내가 쓴 한 마디</div>
+    <div class="rm-text" id="res-memo"></div>
+  </div>
+  <button class="praise-btn" onclick="openPraisePopup()">
+    <i class="ti ti-confetti" style="font-size:18px"></i> 선생님께 칭찬 요청하기
+  </button>
+  <div class="result-actions">
+    <button class="ra-btn" onclick="goHome()"><i class="ti ti-home"></i> 홈으로</button>
+  </div>
+</div>
+
+<!-- 선생님 -->
+<div id="s-teacher" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left"></i> 홈</button>
+    <span style="font-size:16px;font-weight:500;color:var(--color-text-primary)">선생님 페이지</span>
+  </div>
+  <div style="padding:0 1rem;margin-bottom:1rem">
+    <div class="nav-tabs">
+      <button class="nt active" onclick="teacherTab('today')">일별</button>
+      <button class="nt" onclick="teacherTab('weekly')">📊 주간 종합</button>
+      <button class="nt" onclick="teacherTab('calendar')">달력</button>
+      <button class="nt" id="praise-tab-btn" onclick="teacherTab('praise')">칭찬</button>
+      <button class="nt" onclick="teacherTab('settings')">설정</button>
+    </div>
+  </div>
+
+  <!-- 일별 현황 -->
+  <div id="t-today">
+    <div class="teacher-panel">
+      <div class="date-nav-row">
+        <button onclick="tDateMove(-1)">◀ 전날</button>
+        <span style="flex:1;text-align:center;font-size:13px;font-weight:500;color:var(--color-text-primary)" id="t-date-label"></span>
+        <button onclick="tDateMove(1)" id="t-next-btn">다음날 ▶</button>
+        <span id="t-today-tag" class="today-tag" style="display:none">오늘</span>
+      </div>
+      <div class="summary-cards" id="t-summary"></div>
+      <div style="overflow-x:auto">
+        <table class="student-table">
+          <thead><tr><th>이름</th><th>역할</th><th>점검</th><th>별점</th><th>한 마디</th></tr></thead>
+          <tbody id="t-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 주간 종합 -->
+  <div id="t-weekly" style="display:none">
+    <div class="teacher-panel">
+      <div class="week-nav-row">
+        <button onclick="weekMove(-1)">◀ 이전주</button>
+        <span class="week-label" id="week-label"></span>
+        <button onclick="weekMove(1)" id="week-next-btn">다음주 ▶</button>
+      </div>
+      <!-- 학급 전체 주간 요약 -->
+      <div class="week-summary-cards" id="week-summary-cards"></div>
+      <!-- 항목별 달성률 -->
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">항목별 달성률</div>
+      <div id="week-item-summary" style="margin-bottom:1.5rem"></div>
+      <!-- 학생별 카드 -->
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px">학생별 주간 현황</div>
+      <div id="week-student-list"></div>
+    </div>
+  </div>
+
+  <!-- 달력 현황 -->
+  <div id="t-calendar" style="display:none">
+    <div class="teacher-panel">
+      <div class="t-cal-header">
+        <span style="font-size:14px;font-weight:500;color:var(--color-text-primary)" id="t-cal-label"></span>
+        <div class="cal-nav">
+          <button onclick="moveTCal(-1)">◀</button>
+          <span id="t-cal-nav"></span>
+          <button onclick="moveTCal(1)">▶</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">날짜를 누르면 그날의 상세 현황이 펼쳐져요</div>
+      <div class="cal-grid" id="t-cal-day-labels"></div>
+      <div class="t-cal-grid" id="t-cal-grid"></div>
+      <div id="t-cal-detail" style="display:none">
+        <div class="detail-box">
+          <div class="detail-box-title" id="t-cal-detail-title"></div>
+          <div class="summary-cards" id="t-cal-detail-summary"></div>
+          <table class="student-table">
+            <thead><tr><th>이름</th><th>역할</th><th>점검</th><th>별점</th><th>한 마디</th></tr></thead>
+            <tbody id="t-cal-detail-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 칭찬 요청 -->
+  <div id="t-praise" style="display:none">
+    <div class="praise-inbox">
+      <div class="praise-summary-cards" id="praise-summary"></div>
+      <div id="praise-list"></div>
+    </div>
+  </div>
+
+  <!-- 설정 -->
+  <div id="t-settings" style="display:none">
+    <div class="settings-section">
+      <div class="ss-label"><i class="ti ti-table-import" style="font-size:15px;vertical-align:-2px;margin-right:4px"></i>엑셀로 학생 명단 올리기</div>
+      <div id="upload-msg" class="upload-msg" style="display:none"></div>
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('xlsx-input').click()"
+        ondragover="event.preventDefault();this.classList.add('drag')"
+        ondragleave="this.classList.remove('drag')"
+        ondrop="handleDrop(event)">
+        <input type="file" id="xlsx-input" accept=".xlsx,.xls,.csv" onchange="handleFile(this.files[0])">
+        <div class="uz-icon"><i class="ti ti-file-spreadsheet"></i></div>
+        <div class="uz-title">클릭하거나 파일을 끌어다 놓으세요</div>
+        <div class="uz-sub">.xlsx / .xls / .csv 지원</div>
+      </div>
+      <div id="upload-preview" style="display:none">
+        <div class="upload-preview">
+          <div class="up-header">
+            <span style="font-size:13px;font-weight:500" id="up-title">미리보기</span>
+            <span style="font-size:12px;color:var(--color-text-secondary)" id="up-count"></span>
+          </div>
+          <div style="overflow-x:auto"><table class="up-table" id="up-table"></table></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:1.5rem">
+          <button class="apply-btn" onclick="applyUpload()"><i class="ti ti-check" style="font-size:14px"></i> 명단 적용하기</button>
+          <button class="del-btn" onclick="cancelUpload()">취소</button>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="ss-label">학생 직접 추가</div>
+      <div class="input-row">
+        <input type="text" id="s-name-in" placeholder="이름">
+        <input type="text" id="s-role-in" placeholder="역할 (예: 화분 관리)">
+        <button class="add-btn" onclick="addStudent()"><i class="ti ti-plus" style="font-size:14px"></i> 추가</button>
+      </div>
+      <div class="tag-list" id="student-tag-list"></div>
+      <div class="ss-label">점검 항목</div>
+      <div class="tag-list" id="ci-tag-list"></div>
+      <button class="submit-btn" onclick="sendPrompt('학급 1인 1역 전체 결과를 요약해서 가정통신문 형식으로 작성해줘')">전체 결과 보고서 만들기 ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- 칭찬 팝업 -->
+<div class="overlay" id="praise-overlay">
+  <div class="popup">
+    <div id="popup-form-view">
+      <div class="popup-header">
+        <span class="popup-title"><i class="ti ti-confetti" style="font-size:16px;vertical-align:-2px;margin-right:4px"></i>선생님께 칭찬 요청</span>
+        <button class="popup-close" onclick="closePraisePopup()">×</button>
+      </div>
+      <div class="popup-body">
+        <div class="popup-student">
+          <div class="ps-avatar" id="popup-avatar"></div>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)" id="popup-student-name"></div>
+            <div style="font-size:12px;color:var(--color-text-secondary)" id="popup-student-role"></div>
+          </div>
+        </div>
+        <div class="popup-label">어떤 점을 칭찬받고 싶나요?</div>
+        <div class="praise-type-grid">
+          <div class="pt-btn selected" data-type="열심히 했어요" onclick="selectPraiseType(this)"><div class="pt-icon">💪</div><div class="pt-label">열심히 했어요</div></div>
+          <div class="pt-btn" data-type="꼼꼼하게 했어요" onclick="selectPraiseType(this)"><div class="pt-icon">🔍</div><div class="pt-label">꼼꼼하게 했어요</div></div>
+          <div class="pt-btn" data-type="친구를 도왔어요" onclick="selectPraiseType(this)"><div class="pt-icon">🤝</div><div class="pt-label">친구를 도왔어요</div></div>
+          <div class="pt-btn" data-type="매일 빠짐없이" onclick="selectPraiseType(this)"><div class="pt-icon">📅</div><div class="pt-label">매일 빠짐없이</div></div>
+        </div>
+        <div class="popup-label">선생님께 하고 싶은 말 (선택)</div>
+        <textarea id="praise-msg-input" rows="3" placeholder="예: 오늘 공수인사를 먼저 했어요!"></textarea>
+        <div class="popup-footer">
+          <button class="popup-cancel" onclick="closePraisePopup()">취소</button>
+          <button class="popup-send" onclick="sendPraiseRequest()"><i class="ti ti-send" style="font-size:15px"></i> 요청 보내기</button>
+        </div>
+      </div>
+    </div>
+    <div id="popup-done-view" style="display:none">
+      <div class="praise-done">
+        <div class="pd-icon">🎉</div>
+        <div class="pd-title">칭찬 요청을 보냈어요!</div>
+        <div class="pd-sub">선생님이 확인하고 칭찬해 주실 거예요.<br>잘 하고 있어요!</div>
+        <button class="pd-close" onclick="closePraisePopup()">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const STAR_DESC=['','조금 부족했어요','노력했어요','잘 했어요','아주 잘 했어요','완벽해요!'];
+const BADGES=[
+  {id:'first',icon:'⭐',name:'첫 점검 완료',cond:s=>Object.keys(s.records).length>=1},
+  {id:'perfect',icon:'💯',name:'완벽 점검',cond:(s,r)=>r&&r.checks.every(c=>c===true)},
+  {id:'honest',icon:'✏️',name:'솔직한 한 마디',cond:(s,r)=>r&&r.memo&&r.memo.length>5},
+  {id:'streak3',icon:'🔥',name:'3일 연속',cond:s=>calcStreak(s)>=3},
+  {id:'streak7',icon:'🌟',name:'7일 연속',cond:s=>calcStreak(s)>=7},
+  {id:'star5',icon:'💎',name:'만점 스타',cond:(s,r)=>r&&r.selfStar===5},
+  {id:'hero',icon:'🏆',name:'역할 영웅',cond:s=>Object.keys(s.records).length>=10},
+];
+
+// ── 고정 점검 항목 5개 ──
+const CHECK_ITEMS=[
+  {text:'1인 1역을 실천했나요?',hint:'오늘 맡은 역할을 빠짐없이 했는지 확인해요',icon:'🧹'},
+  {text:'배움노트를 제출했나요?',hint:'선생님께 배움노트를 냈는지 확인해요',icon:'📓'},
+  {text:'높임말 사용을 잘했나요?',hint:'선생님과 어른께 바른 말을 사용했는지 생각해봐요',icon:'🗣️'},
+  {text:'공수인사를 잘했나요?',hint:'바른 자세로 인사를 잘 했는지 확인해요',icon:'🙏'},
+  {text:'학교에서 질서를 잘 지켰나요?',hint:'줄서기, 의자 넣기, 바르게 걸어다니기 등',icon:'🚶'},
+];
+
+const TODAY=fmtDate(new Date());
+
+function fmtDate(d){return d.toISOString().slice(0,10)}
+function fmtKo(ds){const[y,m,d]=ds.split('-');return`${y}년 ${+m}월 ${+d}일`}
+function fmtMMDD(ds){const[,m,d]=ds.split('-');return`${+m}/${+d}`}
+function fmtTime(ts){const d=new Date(ts);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function dateOffset(base,n){const d=new Date(base);d.setDate(d.getDate()+n);return fmtDate(d)}
+
+// 해당 날짜가 속한 주의 월요일 반환
+function getMonday(dateStr){
+  const d=new Date(dateStr);
+  const day=d.getDay();
+  const diff=day===0?-6:1-day;
+  d.setDate(d.getDate()+diff);
+  return fmtDate(d);
+}
+// 주의 날짜 배열 (월~일)
+function getWeekDates(mondayStr){
+  const dates=[];
+  for(let i=0;i<7;i++)dates.push(dateOffset(mondayStr,i));
+  return dates;
+}
+
+function calcStreak(s){
+  let streak=0;let cur=new Date(TODAY);
+  for(let i=0;i<60;i++){const key=fmtDate(cur);if(s.records[key])streak++;else if(streak>0)break;cur.setDate(cur.getDate()-1);}
+  return streak;
+}
+function getTotalScore(s){return Object.values(s.records).reduce((a,r)=>a+(r.selfStar||0),0)}
+
+let state={
+  students:[
+    {id:1,name:'김민준',role:'칠판 지우기',records:{}},
+    {id:2,name:'이서연',role:'화분 관리',records:{}},
+    {id:3,name:'박지호',role:'창문 열기/닫기',records:{}},
+    {id:4,name:'최수아',role:'출석 확인',records:{}},
+    {id:5,name:'정태양',role:'도서 정리',records:{}},
+    {id:6,name:'한채원',role:'쓰레기통 관리',records:{}},
+    {id:7,name:'오민서',role:'에너지 절약',records:{}},
+    {id:8,name:'윤지우',role:'청소 도구 정리',records:{}},
+  ],
+  nextId:9,selected:null,tempChecks:[],tempStar:0,
+  calYear:new Date().getFullYear(),calMonth:new Date().getMonth(),
+  tViewDate:TODAY,
+  tCalYear:new Date().getFullYear(),tCalMonth:new Date().getMonth(),
+  tCalSelectedDate:null,
+  weekMonday:getMonday(TODAY),
+  praiseRequests:[],
+};
+let pendingStudents=[];
+let selectedPraiseType='열심히 했어요';
+
+// ── 홈 ──
+function render(){
+  document.getElementById('home-today').textContent=fmtKo(TODAY);
+  document.getElementById('name-grid').innerHTML=state.students.map(s=>{
+    const done=s.records[TODAY];
+    const allOk=done&&done.checks.every(c=>c===true);
+    return`<div class="name-btn ${state.selected===s.id?'selected':''} ${done?'already-done':''}" onclick="selectName(${s.id})">
+      <div class="nb-name">${s.name}</div><div class="nb-role">${s.role}</div>
+      ${done?`<div class="nb-check">${allOk?'✅ 완벽 완료':'✔ 오늘 완료'}</div>`:''}
+    </div>`;
+  }).join('');
+  document.getElementById('start-btn').disabled=!state.selected;
+}
+function selectName(id){state.selected=state.selected===id?null:id;render()}
+function goHome(){state.selected=null;state.tempChecks=[];state.tempStar=0;render();show('s-home')}
+
+// ── 점검 (오늘만) ──
+function goCheck(){
+  if(!state.selected)return;
+  const s=state.students.find(x=>x.id===state.selected);
+  const existing=s.records[TODAY];
+  document.getElementById('ch-name').textContent=s.name;
+  document.getElementById('ch-sub').textContent=`${s.role} · ${fmtKo(TODAY)}`;
+  state.tempChecks=existing?[...existing.checks]:CHECK_ITEMS.map(()=>null);
+  state.tempStar=existing?existing.selfStar:0;
+  renderCheckItems();resetStars();
+  document.getElementById('memo-input').value=existing?existing.memo:'';
+  show('s-check');
+}
+function renderCheckItems(){
+  document.getElementById('check-items').innerHTML=CHECK_ITEMS.map((item,i)=>`
+    <div class="check-card ${state.tempChecks[i]===true?'done':state.tempChecks[i]===false?'nope':''}">
+      <div class="check-icon">${state.tempChecks[i]===true?'✅':state.tempChecks[i]===false?'❌':item.icon}</div>
+      <div class="check-text"><div class="ct-main">${item.text}</div><div class="ct-sub">${item.hint}</div></div>
+      <div class="check-toggle">
+        <button class="toggle-yes" onclick="setCheck(${i},true)">했어요</button>
+        <button class="toggle-no" onclick="setCheck(${i},false)">못했어요</button>
+      </div>
+    </div>`).join('');
+  updateProgress();
+}
+function setCheck(i,v){state.tempChecks[i]=state.tempChecks[i]===v?null:v;renderCheckItems()}
+function updateProgress(){
+  const done=state.tempChecks.filter(c=>c!==null).length,total=CHECK_ITEMS.length;
+  document.getElementById('prog-fill').style.width=Math.round((done/total)*100)+'%';
+  document.getElementById('prog-label').textContent=`${done} / ${total} 완료`;
+  document.getElementById('submit-btn').disabled=done<total||state.tempStar===0;
+}
+function setStar(n){state.tempStar=state.tempStar===n?0:n;resetStars();updateProgress()}
+function resetStars(){
+  document.querySelectorAll('#self-stars span').forEach((el,i)=>el.classList.toggle('lit',i<state.tempStar));
+  document.getElementById('star-desc').textContent=state.tempStar?STAR_DESC[state.tempStar]:'별을 눌러 오늘 하루를 평가해봐요';
+}
+function submitCheck(){
+  const s=state.students.find(x=>x.id===state.selected);
+  const memo=document.getElementById('memo-input').value.trim();
+  s.records[TODAY]={checks:[...state.tempChecks],selfStar:state.tempStar,memo,ts:Date.now()};
+  showResult(s,s.records[TODAY]);
+}
+
+// ── 결과 ──
+function showResult(s,record){
+  document.getElementById('res-avatar').textContent=s.name.slice(0,1);
+  document.getElementById('res-name').textContent=s.name;
+  document.getElementById('res-role').textContent=s.role;
+  const total=getTotalScore(s);
+  document.getElementById('res-score-num').textContent=total;
+  setTimeout(()=>{document.getElementById('ring-arc').style.strokeDashoffset=226-(226*(Math.min(100,total/50*100)/100))},100);
+  const streak=calcStreak(s);
+  document.getElementById('streak-bar').innerHTML=`<span class="streak-icon">🔥</span><span class="streak-text"><span class="streak-num">${streak}일</span> 연속 점검 중이에요${streak>=3?' 대단해요!':''}</span>`;
+  state.calYear=new Date().getFullYear();state.calMonth=new Date().getMonth();
+  renderStudentCal(s);
+  document.getElementById('res-checks').innerHTML=CHECK_ITEMS.map((item,i)=>`
+    <div class="rc-row">
+      <div class="rc-dot ${record.checks[i]===true?'ok':record.checks[i]===false?'no':'skip'}"></div>
+      <span>${item.text}</span>
+      <span style="margin-left:auto;font-size:12px;color:${record.checks[i]===true?'#1D9E75':record.checks[i]===false?'#D85A30':'var(--color-text-secondary)'}">${record.checks[i]===true?'완료':record.checks[i]===false?'미완':'-'}</span>
+    </div>`).join('');
+  const earned=BADGES.filter(b=>{try{return b.cond(s,record)}catch{return false}});
+  document.getElementById('badge-result').innerHTML=earned.length?`<div class="badge-title">🏅 획득한 뱃지</div><div class="badge-row">${earned.map(b=>`<div class="badge-item new"><span class="bi-icon">${b.icon}</span><div><div class="bi-new">NEW</div><div class="bi-text">${b.name}</div></div></div>`).join('')}</div>`:'';
+  const mw=document.getElementById('res-memo-wrap');
+  if(record.memo){mw.style.display='block';document.getElementById('res-memo').textContent=record.memo;}else{mw.style.display='none';}
+  show('s-result');
+}
+function renderStudentCal(s){
+  const y=state.calYear,m=state.calMonth;
+  document.getElementById('cal-month-label').textContent=`${y}년 ${m+1}월`;
+  document.getElementById('cal-month-nav').textContent=`${m+1}월`;
+  const days=['일','월','화','수','목','금','토'];
+  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+  let html=days.map((d,i)=>`<div class="cal-day-label ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+  for(let i=0;i<first;i++)html+=`<div class="cal-cell empty"></div>`;
+  for(let d=1;d<=last;d++){
+    const key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const r=s.records[key];
+    const allOk=r&&r.checks.every(c=>c===true);
+    html+=`<div class="cal-cell ${key>TODAY?'future':''} ${key===TODAY?'today':''} ${allOk?'has-record':''} ${r&&!allOk?'partial':''}">
+      <span class="cal-day-num">${d}</span>${r?'<div class="cal-dot"></div>':''}
+    </div>`;
+  }
+  document.getElementById('student-cal').innerHTML=html;
+}
+function moveCal(d){
+  state.calMonth+=d;
+  if(state.calMonth<0){state.calMonth=11;state.calYear--;}
+  if(state.calMonth>11){state.calMonth=0;state.calYear++;}
+  const s=state.students.find(x=>x.id===state.selected);
+  if(s)renderStudentCal(s);
+}
+
+// ── 선생님 ──
+function goTeacher(){
+  state.tViewDate=TODAY;
+  state.weekMonday=getMonday(TODAY);
+  updatePraiseTabBadge();
+  renderDayResults();
+  show('s-teacher');
+}
+
+// ── 일별 현황 ──
+function renderDayResults(){
+  const d=state.tViewDate,isToday=d===TODAY;
+  document.getElementById('t-date-label').textContent=fmtKo(d)+(isToday?' (오늘)':'');
+  document.getElementById('t-today-tag').style.display=isToday?'inline-flex':'none';
+  document.getElementById('t-next-btn').disabled=d>=TODAY;
+  const total=state.students.length;
+  const done=state.students.filter(s=>s.records[d]).length;
+  const allOk=state.students.filter(s=>s.records[d]&&s.records[d].checks.every(c=>c===true)).length;
+  const avg=done?Math.round(state.students.filter(s=>s.records[d]).reduce((a,s)=>a+s.records[d].selfStar,0)/done*10)/10:0;
+  document.getElementById('t-summary').innerHTML=`
+    <div class="sc"><div class="sc-val">${done}/${total}</div><div class="sc-lbl">점검 완료</div></div>
+    <div class="sc"><div class="sc-val">${allOk}</div><div class="sc-lbl">완벽 점검</div></div>
+    <div class="sc"><div class="sc-val">${avg}</div><div class="sc-lbl">평균 별점</div></div>`;
+  document.getElementById('t-tbody').innerHTML=state.students.map(s=>{
+    const r=s.records[d];
+    const dc=r?r.checks.filter(c=>c===true).length:0,tot=CHECK_ITEMS.length;
+    const pill=r?(dc===tot?`<span class="checked-pill cp-done">완벽</span>`:dc>0?`<span class="checked-pill cp-part">${dc}/${tot}</span>`:`<span class="checked-pill cp-none">-</span>`):`<span class="checked-pill cp-none">미완료</span>`;
+    return`<tr><td style="font-weight:500">${s.name}</td><td style="color:var(--color-text-secondary);font-size:12px">${s.role}</td><td>${pill}</td><td>${r?`<span style="color:#EF9F27">${'★'.repeat(r.selfStar)}</span>`:'-'}</td><td>${r&&r.memo?`<span title="${r.memo}" style="cursor:help;font-size:12px;color:var(--color-text-secondary)">${r.memo.slice(0,10)}${r.memo.length>10?'…':''}</span>`:'-'}</td></tr>`;
+  }).join('');
+}
+function tDateMove(n){const next=dateOffset(state.tViewDate,n);if(next>TODAY)return;state.tViewDate=next;renderDayResults()}
+
+// ── 주간 종합 ──
+function renderWeekly(){
+  const mon=state.weekMonday;
+  const weekDates=getWeekDates(mon);
+  const sun=weekDates[6];
+  const isCurrent=mon===getMonday(TODAY);
+
+  document.getElementById('week-label').textContent=`${fmtMMDD(mon)} ~ ${fmtMMDD(sun)}`;
+  document.getElementById('week-next-btn').disabled=isCurrent;
+
+  // 이번 주 등교일 (토/일 제외, 오늘까지만)
+  const schoolDays=weekDates.filter(d=>{
+    const dow=new Date(d).getDay();
+    return dow!==0&&dow!==6&&d<=TODAY;
+  });
+  const totalStudents=state.students.length;
+
+  // 학급 전체 요약
+  let totalChecks=0,totalPossible=0,totalPerfect=0,totalSubmit=0;
+  schoolDays.forEach(d=>{
+    state.students.forEach(s=>{
+      const r=s.records[d];
+      totalPossible++;
+      if(r){
+        totalSubmit++;
+        const ok=r.checks.filter(c=>c===true).length;
+        totalChecks+=ok;
+        if(r.checks.every(c=>c===true))totalPerfect++;
+      }
+    });
+  });
+  const submitRate=totalPossible?Math.round(totalSubmit/totalPossible*100):0;
+  const checkRate=totalSubmit?Math.round(totalChecks/(totalSubmit*CHECK_ITEMS.length)*100):0;
+
+  document.getElementById('week-summary-cards').innerHTML=`
+    <div class="wsc"><div class="wsc-val">${schoolDays.length}일</div><div class="wsc-lbl">등교일</div></div>
+    <div class="wsc"><div class="wsc-val">${submitRate}%</div><div class="wsc-lbl">제출률</div></div>
+    <div class="wsc"><div class="wsc-val">${checkRate}%</div><div class="wsc-lbl">항목 달성률</div></div>
+    <div class="wsc"><div class="wsc-val">${totalPerfect}</div><div class="wsc-lbl">완벽 점검 수</div></div>`;
+
+  // 항목별 달성률
+  const itemEl=document.getElementById('week-item-summary');
+  itemEl.innerHTML=`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+    ${CHECK_ITEMS.map((item,ci)=>{
+      let ok=0,total2=0;
+      schoolDays.forEach(d=>state.students.forEach(s=>{const r=s.records[d];if(r){total2++;if(r.checks[ci]===true)ok++;}}));
+      const rate=total2?Math.round(ok/total2*100):0;
+      const cls=rate>=80?'high':rate>=50?'mid':'low';
+      return`<div class="wi-cell"><div class="wi-icon">${item.icon}</div><div class="wi-label">${item.text.replace('나요?','').replace('잘 ','').replace('을 ','').replace('을','').slice(0,6)}</div><div class="wi-rate ${cls}">${rate}%</div></div>`;
+    }).join('')}
+  </div>`;
+
+  // 학생별 카드
+  const listEl=document.getElementById('week-student-list');
+  listEl.innerHTML=state.students.map(s=>{
+    const submitDays=schoolDays.filter(d=>s.records[d]);
+    const totalDays=schoolDays.length;
+    // 요일별 점 (월화수목금토일)
+    const dayDots=weekDates.map((d,i)=>{
+      const dow=new Date(d).getDay();
+      const isWeekend=dow===0||dow===6;
+      const isFuture=d>TODAY;
+      const r=s.records[d];
+      const allOk=r&&r.checks.every(c=>c===true);
+      const partial=r&&!allOk;
+      const dayLabels=['일','월','화','수','목','금','토'];
+      return`<div class="wd-cell">
+        <div class="wd-date" style="color:${dow===0?'#D85A30':dow===6?'#7F77DD':'var(--color-text-secondary)'}">${dayLabels[dow]}<br>${fmtMMDD(d).split('/')[1]}</div>
+        <div class="wd-dot ${isWeekend||isFuture?'':'none'} ${allOk?'ok':''} ${partial?'part':''}"></div>
+      </div>`;
+    }).join('');
+    // 항목별 주간 달성
+    const itemRates=CHECK_ITEMS.map((_,ci)=>{
+      const ok=submitDays.filter(d=>s.records[d].checks[ci]===true).length;
+      const rate=submitDays.length?Math.round(ok/submitDays.length*100):0;
+      const cls=rate>=80?'high':rate>=50?'mid':'low';
+      return`<div class="wi-cell"><div class="wi-icon">${CHECK_ITEMS[ci].icon}</div><div class="wi-rate ${cls}">${rate}%</div></div>`;
+    }).join('');
+    return`<div class="week-student-card">
+      <div class="wsc-header">
+        <div class="wsc-avatar">${s.name.slice(0,1)}</div>
+        <div class="wsc-info"><div class="wsc-name">${s.name}</div><div class="wsc-role">${s.role}</div></div>
+        <div class="wsc-days"><strong>${submitDays.length}</strong>/${totalDays}일 제출</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px">${itemRates}</div>
+      <div class="week-days-row">${dayDots}</div>
+    </div>`;
+  }).join('');
+}
+function weekMove(n){
+  state.weekMonday=dateOffset(state.weekMonday,n*7);
+  if(state.weekMonday>getMonday(TODAY))state.weekMonday=getMonday(TODAY);
+  renderWeekly();
+}
+
+// ── 달력 현황 ──
+function renderTeacherCal(){
+  const y=state.tCalYear,m=state.tCalMonth;
+  document.getElementById('t-cal-label').textContent=`${y}년 ${m+1}월 전체 현황`;
+  document.getElementById('t-cal-nav').textContent=`${m+1}월`;
+  const days=['일','월','화','수','목','금','토'];
+  document.getElementById('t-cal-day-labels').innerHTML=days.map((d,i)=>`<div class="cal-day-label ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+  let html='';
+  for(let i=0;i<first;i++)html+=`<div class="t-cal-cell empty"></div>`;
+  for(let d=1;d<=last;d++){
+    const key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isFuture=key>TODAY,isToday=key===TODAY;
+    const checked=state.students.filter(s=>s.records[key]).length;
+    const rate=state.students.length?checked/state.students.length:0;
+    const isSelected=state.tCalSelectedDate===key;
+    html+=`<div class="t-cal-cell ${isFuture?'future':''} ${isToday?'today':''} ${isSelected?'selected':''}" onclick="selectTCalDate('${key}')">
+      <span class="t-cal-day">${d}</span>
+      <div class="t-cal-rate"><div class="t-cal-rate-fill" style="width:${Math.round(rate*100)}%"></div></div>
+    </div>`;
+  }
+  document.getElementById('t-cal-grid').innerHTML=html;
+  if(state.tCalSelectedDate)renderTCalDetail(state.tCalSelectedDate);
+}
+function selectTCalDate(key){
+  if(key>TODAY)return;
+  state.tCalSelectedDate=state.tCalSelectedDate===key?null:key;
+  renderTeacherCal();
+  if(state.tCalSelectedDate)renderTCalDetail(state.tCalSelectedDate);
+  else document.getElementById('t-cal-detail').style.display='none';
+}
+function renderTCalDetail(key){
+  document.getElementById('t-cal-detail-title').textContent=`📋 ${fmtKo(key)} 상세 현황`;
+  const done=state.students.filter(s=>s.records[key]).length;
+  const allOk=state.students.filter(s=>s.records[key]&&s.records[key].checks.every(c=>c===true)).length;
+  const avg=done?Math.round(state.students.filter(s=>s.records[key]).reduce((a,s)=>a+s.records[key].selfStar,0)/done*10)/10:0;
+  document.getElementById('t-cal-detail-summary').innerHTML=`
+    <div class="sc"><div class="sc-val">${done}/${state.students.length}</div><div class="sc-lbl">완료</div></div>
+    <div class="sc"><div class="sc-val">${allOk}</div><div class="sc-lbl">완벽</div></div>
+    <div class="sc"><div class="sc-val">${avg}</div><div class="sc-lbl">평균 별점</div></div>`;
+  document.getElementById('t-cal-detail-tbody').innerHTML=state.students.map(s=>{
+    const r=s.records[key];
+    const dc=r?r.checks.filter(c=>c===true).length:0,tot=CHECK_ITEMS.length;
+    const pill=r?(dc===tot?`<span class="checked-pill cp-done">완벽</span>`:dc>0?`<span class="checked-pill cp-part">${dc}/${tot}</span>`:`<span class="checked-pill cp-none">-</span>`):`<span class="checked-pill cp-none">미완료</span>`;
+    return`<tr><td style="font-weight:500">${s.name}</td><td style="color:var(--color-text-secondary);font-size:12px">${s.role}</td><td>${pill}</td><td>${r?`<span style="color:#EF9F27">${'★'.repeat(r.selfStar)}</span>`:'-'}</td><td>${r&&r.memo?`<span title="${r.memo}" style="cursor:help;font-size:12px;color:var(--color-text-secondary)">${r.memo.slice(0,10)}${r.memo.length>10?'…':''}</span>`:'-'}</td></tr>`;
+  }).join('');
+  document.getElementById('t-cal-detail').style.display='block';
+}
+function moveTCal(d){
+  state.tCalMonth+=d;
+  if(state.tCalMonth<0){state.tCalMonth=11;state.tCalYear--;}
+  if(state.tCalMonth>11){state.tCalMonth=0;state.tCalYear++;}
+  state.tCalSelectedDate=null;
+  document.getElementById('t-cal-detail').style.display='none';
+  renderTeacherCal();
+}
+
+function teacherTab(t){
+  const tabs=['today','weekly','calendar','praise','settings'];
+  document.querySelectorAll('.nt').forEach((el,i)=>el.classList.toggle('active',tabs[i]===t));
+  ['t-today','t-weekly','t-calendar','t-praise','t-settings'].forEach((id,i)=>{
+    document.getElementById(id).style.display=(tabs[i]===t)?'block':'none';
+  });
+  if(t==='weekly')renderWeekly();
+  if(t==='calendar')renderTeacherCal();
+  if(t==='praise')renderPraiseInbox();
+  if(t==='settings')renderSettings();
+}
+
+// ── 칭찬 ──
+function openPraisePopup(){
+  const s=state.students.find(x=>x.id===state.selected);if(!s)return;
+  document.getElementById('popup-avatar').textContent=s.name.slice(0,1);
+  document.getElementById('popup-student-name').textContent=s.name;
+  document.getElementById('popup-student-role').textContent=s.role;
+  document.getElementById('praise-msg-input').value='';
+  selectedPraiseType='열심히 했어요';
+  document.querySelectorAll('.pt-btn').forEach(el=>el.classList.toggle('selected',el.dataset.type===selectedPraiseType));
+  document.getElementById('popup-form-view').style.display='block';
+  document.getElementById('popup-done-view').style.display='none';
+  document.getElementById('praise-overlay').classList.add('open');
+}
+function closePraisePopup(){document.getElementById('praise-overlay').classList.remove('open')}
+function selectPraiseType(el){selectedPraiseType=el.dataset.type;document.querySelectorAll('.pt-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected')}
+function sendPraiseRequest(){
+  const s=state.students.find(x=>x.id===state.selected);if(!s)return;
+  const msg=document.getElementById('praise-msg-input').value.trim();
+  state.praiseRequests.unshift({id:'pr'+Date.now(),studentId:s.id,studentName:s.name,studentRole:s.role,type:selectedPraiseType,msg,date:TODAY,ts:Date.now(),read:false});
+  updatePraiseTabBadge();
+  document.getElementById('popup-form-view').style.display='none';
+  document.getElementById('popup-done-view').style.display='block';
+}
+function updatePraiseTabBadge(){
+  const cnt=state.praiseRequests.filter(r=>!r.read).length;
+  const btn=document.getElementById('praise-tab-btn');
+  const ex=btn.querySelector('.badge-dot');
+  if(cnt>0&&!ex){const dot=document.createElement('span');dot.className='badge-dot';btn.appendChild(dot);}
+  else if(cnt===0&&ex)ex.remove();
+}
+function renderPraiseInbox(){
+  const reqs=state.praiseRequests;
+  const unread=reqs.filter(r=>!r.read).length;
+  document.getElementById('praise-summary').innerHTML=`
+    <div class="sc"><div class="sc-val">${reqs.length}</div><div class="sc-lbl">전체 요청</div></div>
+    <div class="sc"><div class="sc-val" style="color:${unread?'#D85A30':'var(--color-text-primary)'}">${unread}</div><div class="sc-lbl">미확인</div></div>
+    <div class="sc"><div class="sc-val">${reqs.length-unread}</div><div class="sc-lbl">확인 완료</div></div>`;
+  document.getElementById('praise-list').innerHTML=!reqs.length?
+    `<div class="pi-empty"><i class="ti ti-mail-opened" style="font-size:32px;display:block;margin-bottom:10px"></i>아직 칭찬 요청이 없어요</div>`:
+    reqs.map(r=>`
+      <div class="praise-card ${r.read?'':'unread'}">
+        <div class="praise-card-header">
+          <div class="pch-avatar">${r.studentName.slice(0,1)}</div>
+          <div class="pch-info"><div class="pch-name">${r.studentName} <span style="font-weight:400;color:var(--color-text-secondary);font-size:13px">· ${r.studentRole}</span></div><div class="pch-meta">${fmtMMDD(r.date)}</div></div>
+          <span class="pch-type">${r.type}</span>
+        </div>
+        ${r.msg?`<div class="praise-msg">"${r.msg}"</div>`:''}
+        <div class="praise-card-footer">
+          <span class="pcf-time">${fmtTime(r.ts)}</span>
+          ${!r.read?`<button class="pcf-read" onclick="markRead('${r.id}')">확인했어요</button>`:`<span style="font-size:11px;color:var(--color-text-secondary)">확인 완료</span>`}
+        </div>
+      </div>`).join('');
+}
+function markRead(id){const r=state.praiseRequests.find(x=>x.id===id);if(r)r.read=true;updatePraiseTabBadge();renderPraiseInbox()}
+
+// ── 설정 ──
+function renderSettings(){
+  document.getElementById('student-tag-list').innerHTML=state.students.map(s=>`
+    <div class="tag">${s.name} · ${s.role}<span class="tag-x" onclick="removeStudent(${s.id})">×</span></div>`).join('');
+  document.getElementById('ci-tag-list').innerHTML=CHECK_ITEMS.map(item=>`
+    <div class="tag">${item.icon} ${item.text}</div>`).join('');
+}
+function addStudent(){
+  const n=document.getElementById('s-name-in').value.trim(),r=document.getElementById('s-role-in').value.trim();
+  if(!n||!r)return;
+  state.students.push({id:state.nextId++,name:n,role:r,records:{}});
+  document.getElementById('s-name-in').value='';document.getElementById('s-role-in').value='';
+  renderSettings();render();
+}
+function removeStudent(id){state.students=state.students.filter(s=>s.id!==id);renderSettings();render()}
+
+// ── 엑셀 업로드 ──
+function handleDrop(e){e.preventDefault();document.getElementById('upload-zone').classList.remove('drag');const f=e.dataTransfer.files[0];if(f)handleFile(f)}
+function handleFile(file){
+  if(!file)return;
+  const name=file.name.toLowerCase();
+  if(name.endsWith('.csv')){const r=new FileReader();r.onload=e=>parseCSV(e.target.result,file.name);r.readAsText(file,'UTF-8');}
+  else if(name.endsWith('.xlsx')||name.endsWith('.xls')){
+    const r=new FileReader();
+    r.onload=e=>{try{const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];parseRows(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}),file.name);}catch(err){showUploadMsg('파일 오류: '+err.message,'err')}};
+    r.readAsArrayBuffer(file);
+  } else showUploadMsg('.xlsx, .xls, .csv 파일만 지원해요','err');
+}
+function parseCSV(text,fname){parseRows(text.trim().split('\n').map(r=>r.split(',').map(c=>c.trim().replace(/^"|"$/g,''))),fname)}
+function parseRows(rows,fname){
+  if(!rows||rows.length<2){showUploadMsg('데이터가 없어요','err');return;}
+  const header=rows[0].map(h=>String(h).trim().toLowerCase());
+  const ni=header.findIndex(h=>h.includes('이름')||h.includes('name'));
+  const ri=header.findIndex(h=>h.includes('역할')||h.includes('role'));
+  if(ni<0||ri<0){showUploadMsg('"이름"과 "역할" 열을 찾지 못했어요','err');return;}
+  const parsed=[];
+  for(let i=1;i<rows.length;i++){const n=String(rows[i][ni]||'').trim(),r=String(rows[i][ri]||'').trim();if(n&&r)parsed.push({name:n,role:r});}
+  if(!parsed.length){showUploadMsg('유효한 데이터가 없어요','err');return;}
+  pendingStudents=parsed;showPreview(parsed,fname);
+}
+function showPreview(list,fname){
+  document.getElementById('up-title').textContent=fname;
+  document.getElementById('up-count').textContent=`${list.length}명`;
+  document.getElementById('up-table').innerHTML=`<thead><tr><th>이름</th><th>역할</th></tr></thead><tbody>${list.slice(0,10).map(s=>`<tr><td>${s.name}</td><td>${s.role}</td></tr>`).join('')}${list.length>10?`<tr><td colspan="2" style="text-align:center;color:var(--color-text-secondary)">... 외 ${list.length-10}명</td></tr>`:''}</tbody>`;
+  document.getElementById('upload-preview').style.display='block';
+  document.getElementById('upload-msg').style.display='none';
+}
+function applyUpload(){
+  if(!pendingStudents.length)return;
+  const existing=new Map(state.students.map(s=>[s.name+'|'+s.role,s]));
+  let added=0,updated=0;
+  state.students=pendingStudents.map(p=>{const k=p.name+'|'+p.role;if(existing.has(k)){updated++;return existing.get(k);}added++;return{id:state.nextId++,name:p.name,role:p.role,records:{}};});
+  pendingStudents=[];
+  document.getElementById('upload-preview').style.display='none';
+  document.getElementById('xlsx-input').value='';
+  showUploadMsg(`✅ ${added}명 추가, ${updated}명 유지됐어요`,'ok');
+  renderSettings();render();
+}
+function cancelUpload(){pendingStudents=[];document.getElementById('upload-preview').style.display='none';document.getElementById('xlsx-input').value='';}
+function showUploadMsg(msg,type){const el=document.getElementById('upload-msg');el.textContent=msg;el.className='upload-msg '+type;el.style.display='block';if(type==='ok')setTimeout(()=>{el.style.display='none'},4000);}
+
+function show(id){document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));document.getElementById(id).classList.add('active')}
+render();
+</script>
